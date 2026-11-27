@@ -1,7 +1,8 @@
+
 fastapi
 uvicorn[standard]
 sqlalchemy
 pydantic
 python-dotenv
 PyJWT[crypto]
-psycopg2-binary
+psycopg[binary]
