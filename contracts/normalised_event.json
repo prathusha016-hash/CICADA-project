@@ -1,0 +1,64 @@
+{
+  "description": "Tier 1 internal normalized event.\nStays inside the departmental sovereign enclave.",
+  "properties": {
+    "event_id": {
+      "description": "Unique UUID for this telemetry event",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "source_host": {
+      "description": "Internal hostname (e.g. db-prod-01)",
+      "title": "Source Host",
+      "type": "string"
+    },
+    "service": {
+      "description": "Service identifier (e.g. scholarship_db)",
+      "title": "Service",
+      "type": "string"
+    },
+    "metric": {
+      "description": "Metric key (e.g. db.response_ms)",
+      "title": "Metric",
+      "type": "string"
+    },
+    "value": {
+      "description": "Metric numeric value",
+      "title": "Value",
+      "type": "number"
+    },
+    "event_time_utc": {
+      "description": "ISO 8601 UTC timestamp",
+      "title": "Event Time Utc",
+      "type": "string"
+    },
+    "source_tz": {
+      "default": "Asia/Kolkata",
+      "description": "Source timezone identifier",
+      "title": "Source Tz",
+      "type": "string"
+    },
+    "raw_message": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional raw log string - NEVER leaves department",
+      "title": "Raw Message"
+    }
+  },
+  "required": [
+    "event_id",
+    "source_host",
+    "service",
+    "metric",
+    "value",
+    "event_time_utc"
+  ],
+  "title": "NormalisedEvent",
+  "type": "object"
+}

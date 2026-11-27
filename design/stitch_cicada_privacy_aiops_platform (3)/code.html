@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-container-low":"#eff4ff","primary":"#005460","surface-variant":"#d3e4fe","on-background":"#0b1c30","surface-tint":"#006876","outline":"#6f797b","inverse-on-surface":"#eaf1ff","primary-fixed-dim":"#85d2e2","primary-container":"#0f6e7c","surface-container-highest":"#d3e4fe","secondary-fixed-dim":"#b4c5ff","surface":"#f8f9ff","secondary-container":"#316bf3","error":"#ba1a1a","on-primary":"#ffffff","on-primary-fixed":"#001f25","on-tertiary":"#ffffff","on-primary-fixed-variant":"#004e59","on-tertiary-fixed-variant":"#005320","tertiary-fixed":"#7ffc97","primary-fixed":"#a1efff","inverse-primary":"#85d2e2","on-tertiary-fixed":"#002109","surface-container-high":"#dce9ff","on-surface-variant":"#3f484b","surface-container":"#e5eeff","on-secondary":"#ffffff","surface-bright":"#f8f9ff","on-error-container":"#93000a","secondary-fixed":"#dbe1ff","on-secondary-fixed":"#00174b","on-secondary-fixed-variant":"#003ea8","on-surface":"#0b1c30","on-primary-container":"#a0eefe","on-secondary-container":"#fefcff","inverse-surface":"#213145","background":"#f8f9ff","on-tertiary-container":"#7efb96","surface-container-lowest":"#ffffff","on-error":"#ffffff","tertiary":"#005923","outline-variant":"#bec8cb","tertiary-fixed-dim":"#62df7d","tertiary-container":"#007431","error-container":"#ffdad6","surface-dim":"#cbdbf5","secondary":"#0051d5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-md":"1rem","margin":"1rem","space-xl":"2rem","gutter-desktop":"1.5rem","gutter":"1rem","margin-desktop":"2rem","space-sm":"0.5rem","space-lg":"1.5rem"},"fontFamily":{"code-sm":["JetBrains Mono"],"code-md":["JetBrains Mono"],"headline-lg":["Inter"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-xl":["Inter"],"body-sm":["Inter"],"headline-sm":["Inter"],"label-md":["Inter"]},"fontSize":{"code-sm":["0.75rem",{"lineHeight":"1rem","fontWeight":"400"}],"code-md":["0.8125rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"headline-lg":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.02em","fontWeight":"600"}],"label-sm":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.05em","fontWeight":"600"}],"body-lg":["1rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"body-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"headline-xl":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.025em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1rem","fontWeight":"400"}],"headline-sm":["1.125rem",{"lineHeight":"1.5rem","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="p-space-md border-b border-outline-variant/20 flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><img alt="CICADA Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrANj_7xpOH4s3d4RhB6YdvCVs25B01AFNNDf27au_8ut9ScjofAgKkNvu4MkGicLzhufwT-kMXHZ7P0X_Fxx9BrnyXOujBzm8JdPIarB1PSt5vVfnRD-FlA_2ZHsH8vl0rszYwNNjxqCZ3vBKJCv3KvQB8AH9jFzXXvhDIihzWtPQCoac3IT3BgsFNjSmF2VvVmeGC-0XWo1-myYGjTJG9geBmG8u1kMOeaVm1SOAA"/><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">CICADA</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-tight">Privacy-aware AIOps observability</p></div><nav class="flex flex-col gap-space-xs p-space-sm" data-active-classes="bg-primary-container text-on-primary font-medium rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-md text-label-md">Overview</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="incident-detail" href="#"><span class="material-symbols-outlined text-[20px]">warning</span><span class="font-label-md text-label-md">Incident Detail</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="egress-proof-and-privacy" href="#"><span class="material-symbols-outlined text-[20px]">shield</span><span class="font-label-md text-label-md">Egress Proof &amp; Privacy</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 transition-colors bg-primary-container text-on-primary font-medium rounded-lg" data-path="simulator-and-reliability" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-md text-label-md">Simulator &amp; Reliability</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="incident-history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span class="font-label-md text-label-md">Incident History</span></a></nav></div><div class="p-space-md border-t border-outline-variant/20 bg-surface-container-low flex flex-col gap-space-xs"><div class="flex flex-col"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Tenant</span><span class="font-body-sm text-body-sm font-medium text-on-surface">Education Department</span></div><div class="flex flex-col"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Region</span><span class="font-code-sm text-code-sm text-on-surface flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>ap-south (sovereign boundary)</span></div><div class="flex flex-col pt-space-xs border-t border-outline-variant/20"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Signed in as</span><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface truncate">IT Administrator</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface">Session</span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/30 z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-2.5 py-1 rounded bg-surface-container border border-outline-variant/40"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">corporate_fare</span><span class="font-label-sm text-label-sm text-on-surface font-medium">Scholarship Portal (Production)</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_drop_down</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-error-container border border-error/20"><span class="w-2 h-2 rounded-full bg-error animate-pulse"></span><span class="font-label-sm text-label-sm text-on-error-container font-medium">Scenario: DB Slowdown (Active)</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant/30"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">schedule</span><span class="font-code-sm text-code-sm text-on-surface-variant">Updated 14:35:12 UTC</span></div><div class="flex items-center gap-space-sm pl-space-sm border-l border-outline-variant/30"><img alt="CICADA Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrANj_7xpOH4s3d4RhB6YdvCVs25B01AFNNDf27au_8ut9ScjofAgKkNvu4MkGicLzhufwT-kMXHZ7P0X_Fxx9BrnyXOujBzm8JdPIarB1PSt5vVfnRD-FlA_2ZHsH8vl0rszYwNNjxqCZ3vBKJCv3KvQB8AH9jFzXXvhDIihzWtPQCoac3IT3BgsFNjSmF2VvVmeGC-0XWo1-myYGjTJG9geBmG8u1kMOeaVm1SOAA"/><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 min-h-screen bg-surface px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<!-- Page Header Area -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-primary font-semibold">TESTING HARNESS • AIR-GAPPED SAFE</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+          SYNTHETIC TEST ENVIRONMENT
+        </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Simulator &amp; Reliability</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+        Synthetic fault injection, collector buffer resilience, and store-and-forward replay validation for high-assurance public sector infrastructure.
+      </p>
+</div>
+<!-- Top Status Badge -->
+<div class="flex items-center gap-space-md shrink-0">
+<div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-2.5 rounded-lg border border-outline-variant/30 shadow-sm">
+<div class="relative flex items-center justify-center">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="absolute w-3 h-3 rounded-full bg-tertiary animate-ping opacity-75"></span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Engine Status</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1">
+            Simulation Engine: Active
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Two-Column Enterprise Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- ==================== LEFT COLUMN: Problem Simulator (5 Cols) ==================== -->
+<div class="xl:col-span-5 flex flex-col gap-space-lg">
+<!-- Warning Banner -->
+<div class="bg-surface-container-highest/60 border border-outline-variant/40 rounded-lg p-space-md flex items-start gap-space-md shadow-sm">
+<div class="p-2 rounded bg-surface-container-low text-primary shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">shield_with_heart</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold tracking-tight">
+            Warning: Creates synthetic faults only.
+          </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            No production infrastructure is altered. Telemetry anomalies are injected solely into the synthetic collector staging pipelines.
+          </p>
+</div>
+</div>
+<!-- Problem Scenarios Section -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/20">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">science</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Fault Injection Scenarios</h2>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">7 profiles loaded</span>
+</div>
+<!-- 7 Scenario Buttons Grid -->
+<div class="flex flex-col gap-2.5" id="scenario-selector-group">
+<!-- Scenario 1: Main Demo (ACTIVE) -->
+<button class="scenario-btn w-full text-left p-space-md rounded-lg border-2 border-primary-container bg-surface-container-low/70 transition-all shadow-sm relative group" onclick="selectScenario(this, 'Database slowdown (INC-0042)', 'PostgreSQL Cloud (Scholarship DB)', '14:31:40 UTC', '00:14:22')" type="button">
+<div class="flex items-start justify-between gap-space-sm mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">database</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">1. Database slowdown</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded font-code-sm text-code-sm font-semibold bg-primary text-on-primary">MAIN DEMO</span>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed animate-pulse"></span>ACTIVE
+                </span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pl-7">
+              Injects 6,500ms query latency &amp; thread pool saturation into connection proxy pool.
+            </p>
+</button>
+<!-- Scenario 2 -->
+<button class="scenario-btn w-full text-left p-space-md rounded-lg border border-outline-variant/30 hover:bg-surface-container transition-all group" onclick="selectScenario(this, 'Server overload (INC-0081)', 'App Cluster Worker Node #04', 'Just now', '00:00:10')" type="button">
+<div class="flex items-start justify-between gap-space-sm mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[20px]">memory</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">2. Server overload</span>
+</div>
+<span class="status-indicator hidden px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary font-label-sm text-label-sm items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>ACTIVE
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pl-7">
+              Spikes CPU to 94% and exhausts worker thread limits under peak scholarship application flux.
+            </p>
+</button>
+<!-- Scenario 3 -->
+<button class="scenario-btn w-full text-left p-space-md rounded-lg border border-outline-variant/30 hover:bg-surface-container transition-all group" onclick="selectScenario(this, 'Network failure (INC-0094)', 'Edge Gateway Transit Router', 'Just now', '00:00:05')" type="button">
+<div class="flex items-start justify-between gap-space-sm mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[20px]">hub</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">3. Network failure</span>
+</div>
+<span class="status-indicator hidden px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary font-label-sm text-label-sm items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>ACTIVE
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pl-7">
+              Introduces 350ms packet jitter and 12% artificial packet loss across regional inter-cluster peerings.
+            </p>
+</button>
+<!-- Scenario 4 -->
+<button class="scenario-btn w-full text-left p-space-md rounded-lg border border-outline-variant/30 hover:bg-surface-container transition-all group" onclick="selectScenario(this, 'Suspicious logins (SEC-0012)', 'SSO Identity Provider &amp; Gateway', 'Just now', '00:00:02')" type="button">
+<div class="flex items-start justify-between gap-space-sm mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[20px]">lock_reset</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">4. Suspicious logins</span>
+</div>
+<span class="status-indicator hidden px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary font-label-sm text-label-sm items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>ACTIVE
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pl-7">
+              Simulates 42 rapid failed authentication handshakes from unmapped international IPs.
+            </p>
+</button>
+<!-- Scenario 5 -->
+<button class="scenario-btn w-full text-left p-space-md rounded-lg border border-outline-variant/30 hover:bg-surface-container transition-all group" onclick="selectScenario(this, 'SaaS outage (RES-0056)', 'Telemetry Collector Central Uplink', 'Just now', '00:00:01')" type="button">
+<div class="flex items-start justify-between gap-space-sm mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[20px]">cloud_off</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">5. SaaS outage</span>
+</div>
+<span class="status-indicator hidden px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary font-label-sm text-label-sm items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>ACTIVE
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pl-7">
+              Drops central SaaS uplink completely to force sovereign local collector ring-buffer fallback.
+            </p>
+</button>
+<!-- Scenario 6 -->
+<button class="scenario-btn w-full text-left p-space-md rounded-lg border border-outline-variant/30 hover:bg-surface-container transition-all group" onclick="selectScenario(this, 'Secret in a log (SEC-0089)', 'Audit Log Stream (Ingest Sanitizer)', 'Just now', '00:00:01')" type="button">
+<div class="flex items-start justify-between gap-space-sm mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[20px]">key_vertical</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">6. Secret in a log</span>
+</div>
+<span class="status-indicator hidden px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary font-label-sm text-label-sm items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>ACTIVE
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pl-7">
+              Emits unescaped API keys and credentials into local buffer to verify regex tokenization redaction.
+            </p>
+</button>
+<!-- Scenario 7 -->
+<button class="scenario-btn w-full text-left p-space-md rounded-lg border border-outline-variant/30 hover:bg-surface-container transition-all group" onclick="selectScenario(this, 'Duplicate and out-of-order (DAT-0033)', 'Event Aggregation Broker', 'Just now', '00:00:01')" type="button">
+<div class="flex items-start justify-between gap-space-sm mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary text-[20px]">shuffle</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">7. Duplicate &amp; out-of-order events</span>
+</div>
+<span class="status-indicator hidden px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary font-label-sm text-label-sm items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>ACTIVE
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pl-7">
+              Injects shuffled sequence numbers and duplicate timestamps to test collector windowing reassembly.
+            </p>
+</button>
+</div>
+<!-- Action Controls -->
+<div class="pt-space-sm flex flex-col sm:flex-row gap-space-sm border-t border-outline-variant/20 mt-space-xs">
+<button class="flex-1 inline-flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-medium transition-colors shadow-sm" id="apply-fix-btn" onclick="applySimulatedFix()">
+<span class="material-symbols-outlined text-[18px]">build</span>
+            Apply simulated fix
+          </button>
+<button class="flex-1 inline-flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 hover:bg-surface-container hover:border-outline-variant text-on-surface font-label-md text-label-md font-medium transition-colors" id="reset-btn" onclick="resetToNormal()">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+            Reset to normal
+          </button>
+</div>
+</div>
+<!-- Scenario Status Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-space-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-space-xs border-b border-outline-variant/20">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Live Injection Telemetry</span>
+<span class="font-code-sm text-code-sm text-primary flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+            ACTIVE EMITTER
+          </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-space-xs">
+<div class="flex flex-col p-space-sm rounded bg-surface-container-low border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Scenario</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate mt-0.5" id="active-scenario-name">Database slowdown (INC-0042)</span>
+<span class="font-code-sm text-code-sm text-error mt-0.5">Severity: CRITICAL P1</span>
+</div>
+<div class="flex flex-col p-space-sm rounded bg-surface-container-low border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Target Service</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate mt-0.5" id="active-target-service">Scholarship database</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant mt-0.5">PostgreSQL Cloud (sovereign)</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container border border-outline-variant/20 mt-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">timer</span>
+<span class="font-body-sm text-body-sm text-on-surface">Start: <span class="font-code-sm text-code-sm font-medium" id="active-start-time">14:31:40 UTC</span></span>
+</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant">
+            Elapsed: <span class="font-code-sm text-code-sm font-bold text-on-surface" id="active-elapsed-time">00:14:22</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================== RIGHT COLUMN: Reliability & Collector Integrity (7 Cols) ==================== -->
+<div class="xl:col-span-7 flex flex-col gap-space-lg">
+<!-- Top Metric Tiles Grid (6 Tiles) -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-md">
+<!-- Tile 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Ingest Latency</span>
+<span class="material-symbols-outlined text-[18px] text-primary">speed</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">1.2 <span class="font-label-md text-label-md text-on-surface-variant font-normal">ms</span></div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center justify-between mt-1 pt-1 border-t border-outline-variant/20">
+<span>p50: 1.2ms</span>
+<span class="font-semibold text-primary">p95: 4.8ms</span>
+</div>
+</div>
+</div>
+<!-- Tile 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Detect-to-Alert</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">bolt</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">1.4 <span class="font-label-md text-label-md text-on-surface-variant font-normal">sec</span></div>
+<div class="font-code-sm text-code-sm text-tertiary flex items-center gap-1 mt-1 pt-1 border-t border-outline-variant/20">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Target &lt; 3.0s met
+            </div>
+</div>
+</div>
+<!-- Tile 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Payloads Sent</span>
+<span class="material-symbols-outlined text-[18px] text-primary">upload</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight" id="metric-sent">1,420</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1 pt-1 border-t border-outline-variant/20">
+<span>Synthetic pipeline egress</span>
+</div>
+</div>
+</div>
+<!-- Tile 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Payloads Rcvd</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">download_done</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight" id="metric-received">1,420</div>
+<div class="font-code-sm text-code-sm text-tertiary flex items-center gap-1 mt-1 pt-1 border-t border-outline-variant/20">
+<span>Delta: 0 (Lossless)</span>
+</div>
+</div>
+</div>
+<!-- Tile 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Dupes Dropped</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">filter_alt</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">14</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1 pt-1 border-t border-outline-variant/20">
+<span>Deduplication active</span>
+</div>
+</div>
+</div>
+<!-- Tile 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Order Corrected</span>
+<span class="material-symbols-outlined text-[18px] text-primary">reorder</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">28</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1 pt-1 border-t border-outline-variant/20">
+<span>Sequence reassembled</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sent vs. Received IDs Verification Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/20">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Payload Integrity &amp; Egress Completeness</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deterministic cryptographic matching of synthetic event packets</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#F0FDF4] border border-[#BBF7D0] text-[#16A34A] font-label-md text-label-md font-bold shadow-sm">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+              Match: 100%
+            </span>
+</div>
+</div>
+<!-- Visual Verification Twin Table -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md bg-surface-container-low/50 p-space-md rounded-lg border border-outline-variant/20">
+<!-- Column 1: Sent Payloads -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container rounded">
+<span class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">upload</span>
+                Sent Payload IDs
+              </span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Timestamp</span>
+</div>
+<div class="flex flex-col gap-1.5 font-code-sm text-code-sm" id="sent-payload-list">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+                  PL-849204-ED
+                </span>
+<span class="text-on-surface-variant">14:35:10.104</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+                  PL-849203-ED
+                </span>
+<span class="text-on-surface-variant">14:35:09.840</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+                  PL-849202-ED
+                </span>
+<span class="text-on-surface-variant">14:35:09.112</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+                  PL-849201-ED
+                </span>
+<span class="text-on-surface-variant">14:35:08.790</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+                  PL-849200-ED
+                </span>
+<span class="text-on-surface-variant">14:35:08.201</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+                  PL-849199-ED
+                </span>
+<span class="text-on-surface-variant">14:35:07.994</span>
+</div>
+</div>
+</div>
+<!-- Column 2: Received Payloads -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between px-2 py-1 bg-surface-container rounded">
+<span class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">download</span>
+                Received Payload IDs
+              </span>
+<span class="font-code-sm text-code-sm text-tertiary font-semibold">Integrity</span>
+</div>
+<div class="flex flex-col gap-1.5 font-code-sm text-code-sm" id="rcvd-payload-list">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">task_alt</span>
+                  PL-849204-ED
+                </span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-container/30 text-tertiary font-bold text-[11px]">VERIFIED</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">task_alt</span>
+                  PL-849203-ED
+                </span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-container/30 text-tertiary font-bold text-[11px]">VERIFIED</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">task_alt</span>
+                  PL-849202-ED
+                </span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-container/30 text-tertiary font-bold text-[11px]">VERIFIED</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">task_alt</span>
+                  PL-849201-ED
+                </span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-container/30 text-tertiary font-bold text-[11px]">VERIFIED</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">task_alt</span>
+                  PL-849200-ED
+                </span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-container/30 text-tertiary font-bold text-[11px]">VERIFIED</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant/20 hover:border-outline-variant transition-colors">
+<span class="flex items-center gap-2 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">task_alt</span>
+                  PL-849199-ED
+                </span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-container/30 text-tertiary font-bold text-[11px]">VERIFIED</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Zero dropped packets observed across 1,420 synthetic transactions</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Hash Checksum: SHA-256 Validated</span>
+</div>
+</div>
+<!-- Completeness Badge Banner -->
+<div class="bg-surface-container-lowest border border-tertiary/30 rounded-lg p-space-md flex items-center justify-between shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-tertiary"></div>
+<div class="flex items-center gap-space-md pl-2">
+<div class="p-2.5 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">
+              Complete: 48 of 48 expected payloads received after the outage.
+            </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              Zero-loss assurance: Store-and-forward architecture guaranteed zero telemetry drop during central relay disconnection.
+            </p>
+</div>
+</div>
+<span class="hidden sm:inline-flex px-3 py-1 rounded bg-[#F0FDF4] border border-[#BBF7D0] text-[#16A34A] font-code-sm text-code-sm font-bold uppercase shrink-0">
+          • 100% RECOVERED
+        </span>
+</div>
+<!-- SaaS Outage & Store-and-Forward Replay Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b border-outline-variant/20">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">sync_saved_locally</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Store-and-Forward Collector Resilience</h2>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Autonomous buffering under transient or catastrophic connection severing</span>
+</div>
+<!-- Outage Toggle Switch -->
+<div class="flex items-center gap-3 bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant/30">
+<label class="font-label-sm text-label-sm font-medium text-on-surface cursor-pointer select-none" for="uplink-toggle">
+              Simulate SaaS Uplink Disconnect
+            </label>
+<button aria-checked="false" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-outline-variant/50" id="uplink-toggle-btn" onclick="toggleUplink()" role="switch" type="button">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out" id="uplink-toggle-circle"></span>
+</button>
+</div>
+</div>
+<!-- Collector State Indicators (Visual 3-stage state flow) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Stage 1 -->
+<div class="flex flex-col p-space-md rounded-lg bg-surface-container-low border border-primary/40 relative" id="state-stage-1">
+<div class="flex items-center justify-between mb-2">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-semibold">STAGE 01</span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+</div>
+<div class="font-label-md text-label-md text-on-surface font-bold">1. Online Stream</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Active sovereign pipeline</span>
+<div class="mt-3 text-[11px] font-code-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sensors</span> Streaming (0.4s sync)
+            </div>
+</div>
+<!-- Stage 2 -->
+<div class="flex flex-col p-space-md rounded-lg bg-surface-container-lowest border border-outline-variant/30 relative opacity-60" id="state-stage-2">
+<div class="flex items-center justify-between mb-2">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-semibold">STAGE 02</span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant" id="stage-2-dot"></span>
+</div>
+<div class="font-label-md text-label-md text-on-surface font-bold">2. Local Buffering</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="stage-2-desc">Queue Depth: 12 buffered</span>
+<div class="mt-3 text-[11px] font-code-sm text-on-surface-variant font-semibold flex items-center gap-1" id="stage-2-status">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span> Ring-Buffer (Mem-Safe)
+            </div>
+</div>
+<!-- Stage 3 -->
+<div class="flex flex-col p-space-md rounded-lg bg-surface-container-lowest border border-outline-variant/30 relative opacity-60" id="state-stage-3">
+<div class="flex items-center justify-between mb-2">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-semibold">STAGE 03</span>
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant" id="stage-3-dot"></span>
+</div>
+<div class="font-label-md text-label-md text-on-surface font-bold">3. Replay Engine</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Post-reconnect flush</span>
+<div class="mt-3 text-[11px] font-code-sm text-on-surface-variant font-semibold flex items-center gap-1" id="stage-3-status">
+<span class="material-symbols-outlined text-[14px]">published_with_changes</span> Sequential replay
+            </div>
+</div>
+</div>
+<!-- Replay Progress Bar -->
+<div class="flex flex-col gap-1.5 p-space-md bg-surface-container-low/60 rounded-lg border border-outline-variant/20">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+              Replay Progress Post-Recovery
+            </span>
+<span class="font-code-sm text-code-sm font-bold text-on-surface" id="replay-progress-text">100% (48 / 48 payloads flushed, 0 dropped)</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2.5 overflow-hidden">
+<div class="bg-tertiary h-2.5 rounded-full transition-all duration-500 w-full" id="replay-progress-bar"></div>
+</div>
+<div class="flex items-center justify-between font-code-sm text-code-sm text-on-surface-variant pt-1 text-[11px]">
+<span>Buffer capacity: 10,000 events</span>
+<span class="text-tertiary font-semibold">Zero Telemetry Inversion</span>
+</div>
+</div>
+<!-- Explanatory note -->
+<div class="flex items-start gap-2 p-space-sm bg-surface-container rounded border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Visually demonstrates that the collector buffers data locally during an outage and replays it sequentially when the SaaS connection returns. Complies with sovereign offline audit and state retention requirements.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive JavaScript -->
+<script>
+    let isOutageSimulated = false;
+
+    function selectScenario(buttonElement, name, service, start, elapsed) {
+      // Clear active style on all buttons
+      const buttons = document.querySelectorAll('.scenario-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('border-2', 'border-primary-container', 'bg-surface-container-low/70', 'shadow-sm');
+        btn.classList.add('border', 'border-outline-variant/30');
+        const indicator = btn.querySelector('.status-indicator');
+        if (indicator) {
+          indicator.classList.remove('inline-flex');
+          indicator.classList.add('hidden');
+        }
+      });
+
+      // Apply active style to current button
+      buttonElement.classList.remove('border', 'border-outline-variant/30');
+      buttonElement.classList.add('border-2', 'border-primary-container', 'bg-surface-container-low/70', 'shadow-sm');
+      const activeIndicator = buttonElement.querySelector('.status-indicator');
+      if (activeIndicator) {
+        activeIndicator.classList.remove('hidden');
+        activeIndicator.classList.add('inline-flex');
+      }
+
+      // Update Live Telemetry panel
+      document.getElementById('active-scenario-name').textContent = name;
+      document.getElementById('active-target-service').textContent = service;
+      document.getElementById('active-start-time').textContent = start;
+      document.getElementById('active-elapsed-time').textContent = elapsed;
+    }
+
+    function applySimulatedFix() {
+      const btn = document.getElementById('apply-fix-btn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Dispatching remediation...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span> Simulated Fix Executed';
+        document.getElementById('active-scenario-name').textContent = 'Recovered - Self-Healing Validated';
+        document.getElementById('active-elapsed-time').textContent = '00:00:00';
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }, 2200);
+      }, 1000);
+    }
+
+    function resetToNormal() {
+      const firstBtn = document.querySelector('.scenario-btn');
+      if (firstBtn) {
+        selectScenario(firstBtn, 'Database slowdown (INC-0042)', 'Scholarship database (PostgreSQL Cloud)', '14:31:40 UTC', '00:14:22');
+      }
+      
+      if (isOutageSimulated) {
+        toggleUplink();
+      }
+    }
+
+    function toggleUplink() {
+      isOutageSimulated = !isOutageSimulated;
+      const toggleCircle = document.getElementById('uplink-toggle-circle');
+      const toggleBtn = document.getElementById('uplink-toggle-btn');
+      const stage1 = document.getElementById('state-stage-1');
+      const stage2 = document.getElementById('state-stage-2');
+      const stage3 = document.getElementById('state-stage-3');
+      const stage2Dot = document.getElementById('stage-2-dot');
+      const stage2Status = document.getElementById('stage-2-status');
+      const progressBar = document.getElementById('replay-progress-bar');
+      const progressText = document.getElementById('replay-progress-text');
+
+      if (isOutageSimulated) {
+        // Disconnected state
+        toggleBtn.classList.remove('bg-outline-variant/50');
+        toggleBtn.classList.add('bg-error');
+        toggleCircle.classList.remove('translate-x-0');
+        toggleCircle.classList.add('translate-x-5');
+
+        stage1.classList.add('opacity-40');
+        stage1.classList.remove('border-primary/40');
+        
+        stage2.classList.remove('opacity-60');
+        stage2.classList.add('border-2', 'border-error', 'bg-error-container/20');
+        stage2Dot.classList.remove('bg-outline-variant');
+        stage2Dot.classList.add('bg-error', 'animate-pulse');
+        stage2Status.innerHTML = '<span class="material-symbols-outlined text-[14px] text-error">cloud_off</span> Disconnected - Buffering!';
+        stage2Status.classList.add('text-error');
+
+        progressBar.style.width = '25%';
+        progressBar.classList.remove('bg-tertiary');
+        progressBar.classList.add('bg-error');
+        progressText.textContent = 'Buffering: 12 queued in local ring-buffer (Uplink Severed)';
+      } else {
+        // Recovered / Replayed
+        toggleBtn.classList.add('bg-outline-variant/50');
+        toggleBtn.classList.remove('bg-error');
+        toggleCircle.classList.add('translate-x-0');
+        toggleCircle.classList.remove('translate-x-5');
+
+        stage1.classList.remove('opacity-40');
+        stage1.classList.add('border-primary/40');
+
+        stage2.classList.add('opacity-60');
+        stage2.classList.remove('border-2', 'border-error', 'bg-error-container/20');
+        stage2Dot.classList.add('bg-outline-variant');
+        stage2Dot.classList.remove('bg-error', 'animate-pulse');
+        stage2Status.innerHTML = '<span class="material-symbols-outlined text-[14px]">inventory_2</span> Ring-Buffer (Mem-Safe)';
+        stage2Status.classList.remove('text-error');
+
+        progressBar.style.width = '100%';
+        progressBar.classList.remove('bg-error');
+        progressBar.classList.add('bg-tertiary');
+        progressText.textContent = '100% (48 / 48 payloads flushed, 0 dropped)';
+      }
+    }
+  </script>
+</div></main></div></body></html>

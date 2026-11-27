@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-container-low":"#eff4ff","primary":"#005460","surface-variant":"#d3e4fe","on-background":"#0b1c30","surface-tint":"#006876","outline":"#6f797b","inverse-on-surface":"#eaf1ff","primary-fixed-dim":"#85d2e2","primary-container":"#0f6e7c","surface-container-highest":"#d3e4fe","secondary-fixed-dim":"#b4c5ff","surface":"#f8f9ff","secondary-container":"#316bf3","error":"#ba1a1a","on-primary":"#ffffff","on-primary-fixed":"#001f25","on-tertiary":"#ffffff","on-primary-fixed-variant":"#004e59","on-tertiary-fixed-variant":"#005320","tertiary-fixed":"#7ffc97","primary-fixed":"#a1efff","inverse-primary":"#85d2e2","on-tertiary-fixed":"#002109","surface-container-high":"#dce9ff","on-surface-variant":"#3f484b","surface-container":"#e5eeff","on-secondary":"#ffffff","surface-bright":"#f8f9ff","on-error-container":"#93000a","secondary-fixed":"#dbe1ff","on-secondary-fixed":"#00174b","on-secondary-fixed-variant":"#003ea8","on-surface":"#0b1c30","on-primary-container":"#a0eefe","on-secondary-container":"#fefcff","inverse-surface":"#213145","background":"#f8f9ff","on-tertiary-container":"#7efb96","surface-container-lowest":"#ffffff","on-error":"#ffffff","tertiary":"#005923","outline-variant":"#bec8cb","tertiary-fixed-dim":"#62df7d","tertiary-container":"#007431","error-container":"#ffdad6","surface-dim":"#cbdbf5","secondary":"#0051d5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-md":"1rem","margin":"1rem","space-xl":"2rem","gutter-desktop":"1.5rem","gutter":"1rem","margin-desktop":"2rem","space-sm":"0.5rem","space-lg":"1.5rem"},"fontFamily":{"code-sm":["JetBrains Mono"],"code-md":["JetBrains Mono"],"headline-lg":["Inter"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-xl":["Inter"],"body-sm":["Inter"],"headline-sm":["Inter"],"label-md":["Inter"]},"fontSize":{"code-sm":["0.75rem",{"lineHeight":"1rem","fontWeight":"400"}],"code-md":["0.8125rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"headline-lg":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.02em","fontWeight":"600"}],"label-sm":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.05em","fontWeight":"600"}],"body-lg":["1rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"body-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"headline-xl":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.025em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1rem","fontWeight":"400"}],"headline-sm":["1.125rem",{"lineHeight":"1.5rem","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="p-space-md border-b border-outline-variant/20 flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><img alt="CICADA Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrANj_7xpOH4s3d4RhB6YdvCVs25B01AFNNDf27au_8ut9ScjofAgKkNvu4MkGicLzhufwT-kMXHZ7P0X_Fxx9BrnyXOujBzm8JdPIarB1PSt5vVfnRD-FlA_2ZHsH8vl0rszYwNNjxqCZ3vBKJCv3KvQB8AH9jFzXXvhDIihzWtPQCoac3IT3BgsFNjSmF2VvVmeGC-0XWo1-myYGjTJG9geBmG8u1kMOeaVm1SOAA"/><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">CICADA</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-tight">Privacy-aware AIOps observability</p></div><nav class="flex flex-col gap-space-xs p-space-sm" data-active-classes="bg-primary-container text-on-primary font-medium rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-md text-label-md">Overview</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="incident-detail" href="#"><span class="material-symbols-outlined text-[20px]">warning</span><span class="font-label-md text-label-md">Incident Detail</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="egress-proof-and-privacy" href="#"><span class="material-symbols-outlined text-[20px]">shield</span><span class="font-label-md text-label-md">Egress Proof &amp; Privacy</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="simulator-and-reliability" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-md text-label-md">Simulator &amp; Reliability</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 transition-colors bg-primary-container text-on-primary font-medium rounded-lg" data-path="incident-history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span class="font-label-md text-label-md">Incident History</span></a></nav></div><div class="p-space-md border-t border-outline-variant/20 bg-surface-container-low flex flex-col gap-space-xs"><div class="flex flex-col"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Tenant</span><span class="font-body-sm text-body-sm font-medium text-on-surface">Education Department</span></div><div class="flex flex-col"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Region</span><span class="font-code-sm text-code-sm text-on-surface flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>ap-south (sovereign boundary)</span></div><div class="flex flex-col pt-space-xs border-t border-outline-variant/20"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Signed in as</span><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface truncate">IT Administrator</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface">Session</span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/30 z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-2.5 py-1 rounded bg-surface-container border border-outline-variant/40"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">corporate_fare</span><span class="font-label-sm text-label-sm text-on-surface font-medium">Scholarship Portal (Production)</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_drop_down</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-error-container border border-error/20"><span class="w-2 h-2 rounded-full bg-error animate-pulse"></span><span class="font-label-sm text-label-sm text-on-error-container font-medium">Scenario: DB Slowdown (Active)</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant/30"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">schedule</span><span class="font-code-sm text-code-sm text-on-surface-variant">Updated 14:35:12 UTC</span></div><div class="flex items-center gap-space-sm pl-space-sm border-l border-outline-variant/30"><img alt="CICADA Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrANj_7xpOH4s3d4RhB6YdvCVs25B01AFNNDf27au_8ut9ScjofAgKkNvu4MkGicLzhufwT-kMXHZ7P0X_Fxx9BrnyXOujBzm8JdPIarB1PSt5vVfnRD-FlA_2ZHsH8vl0rszYwNNjxqCZ3vBKJCv3KvQB8AH9jFzXXvhDIihzWtPQCoac3IT3BgsFNjSmF2VvVmeGC-0XWo1-myYGjTJG9geBmG8u1kMOeaVm1SOAA"/><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 min-h-screen bg-surface px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Context & Action Ribbon -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between pb-space-lg gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container text-primary font-medium tracking-tight">AUDIT-SERIES-2025</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Telemetry Ledger</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Incident History &amp; Resolution Audit</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Chronological ledger of correlated anomalies, root causes, and mean-time-to-resolve (MTTR)</p>
+</div>
+<div class="flex items-center gap-space-sm self-start lg:self-center">
+<button class="inline-flex items-center gap-2 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+<span>Cryptographic Hash Check</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Audit Log (CSV)</span>
+</button>
+</div>
+</div>
+<!-- KPI Metrics Quartet -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md pb-space-lg">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Total Incidents (30d)</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+</div>
+</div>
+<div class="pt-space-md flex items-baseline justify-between">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold">18</span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container text-primary font-medium">-12% vs prior mo</span>
+</div>
+<div class="pt-space-sm">
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Mean Time to Detect (MTTD)</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">speed</span>
+</div>
+</div>
+<div class="pt-space-md flex items-baseline justify-between">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold">1.4 <span class="font-body-sm text-body-sm font-normal text-on-surface-variant">minutes</span></span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-medium">99.8% auto-detected</span>
+</div>
+<div class="pt-space-sm">
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 88%;"></div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Mean Time to Resolve (MTTR)</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">timelapse</span>
+</div>
+</div>
+<div class="pt-space-md flex items-baseline justify-between">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold">14.2 <span class="font-body-sm text-body-sm font-normal text-on-surface-variant">minutes</span></span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container text-secondary font-medium">Target &lt; 20m</span>
+</div>
+<div class="pt-space-sm">
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 71%;"></div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Noise Reduction Ratio</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">filter_alt</span>
+</div>
+</div>
+<div class="pt-space-md flex items-baseline justify-between">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold">78%</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">84 raw → 18 correlated</span>
+</div>
+<div class="pt-space-sm">
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Filtration & Search Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm mb-space-lg">
+<div class="flex flex-col lg:flex-row gap-space-md items-stretch lg:items-center justify-between">
+<!-- Search Input -->
+<div class="relative flex-1 min-w-[280px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-surface rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-low transition-colors" id="incidentSearch" placeholder="Search by Incident ID, keyword or probable cause..." type="text"/>
+</div>
+<!-- Dropdown Selectors -->
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-space-sm">
+<!-- Severity -->
+<div class="flex items-center gap-2 px-3 py-2 bg-surface rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Severity:</span>
+<select class="bg-transparent font-body-sm text-body-sm text-on-surface font-medium focus:outline-none cursor-pointer" id="severityFilter">
+<option value="ALL">All Levels</option>
+<option value="HIGH">High Only</option>
+<option value="MEDIUM">Medium Only</option>
+<option value="LOW">Low Only</option>
+</select>
+</div>
+<!-- Service Impacted -->
+<div class="flex items-center gap-2 px-3 py-2 bg-surface rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Service:</span>
+<select class="bg-transparent font-body-sm text-body-sm text-on-surface font-medium focus:outline-none cursor-pointer" id="serviceFilter">
+<option value="ALL">All Services</option>
+<option value="Scholarship database">Scholarship Database</option>
+<option value="Portal application server">Portal App</option>
+<option value="Authentication service">Auth</option>
+<option value="Office network gateway">Network Gateway</option>
+</select>
+</div>
+<!-- Date Range Picker -->
+<div class="flex items-center gap-2 px-3 py-2 bg-surface rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-outline">calendar_today</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium whitespace-nowrap">May 1 – May 31, 2025</span>
+<span class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">30d</span>
+</div>
+<!-- Reset Button -->
+<button class="p-2 text-outline hover:text-on-surface rounded-lg hover:bg-surface transition-colors" id="resetFilters" title="Reset Filters" type="button">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Incident Ledger Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Header Utility Row -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface">Correlated Incident Ledger</span>
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-medium">SOV-AP-SOUTH</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm uppercase font-semibold">Zero PII Egress Guaranteed</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline">Ledger Block #849,204</span>
+</div>
+</div>
+<!-- Telemetry Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="incidentTable">
+<thead>
+<tr class="bg-surface text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md font-semibold">Incident ID</th>
+<th class="py-3 px-space-md font-semibold">Title</th>
+<th class="py-3 px-space-md font-semibold">Probable Cause</th>
+<th class="py-3 px-space-md font-semibold">Severity</th>
+<th class="py-3 px-space-md font-semibold">Started (UTC)</th>
+<th class="py-3 px-space-md font-semibold">Time to Resolve</th>
+<th class="py-3 px-space-md font-semibold text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-sm text-body-sm">
+<!-- Row 1: INC-0042 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer" data-id="INC-0042" data-service="Scholarship database" data-severity="HIGH">
+<td class="py-3.5 px-space-md">
+<span class="font-code-sm text-code-sm text-primary font-bold px-2 py-1 rounded bg-surface-container group-hover:bg-surface-container-highest">INC-0042</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface flex items-center gap-2">
+                  Database slowdown
+                  <span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+</span>
+<span class="font-code-sm text-code-sm text-outline">corr_key: pg_scholarship_conn_pool</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Scholarship database</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                HIGH
+              </span>
+</td>
+<td class="py-3.5 px-space-md font-code-sm text-code-sm text-on-surface-variant">
+              2025-05-14 14:31:40
+            </td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-1.5 text-error font-medium">
+<span class="material-symbols-outlined text-[16px] animate-spin">sync</span>
+<span>In Progress (14m)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/60 text-error font-label-sm text-label-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                ACTIVE
+              </span>
+</td>
+</tr>
+<!-- Row 2: INC-0039 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer" data-id="INC-0039" data-service="Authentication service" data-severity="HIGH">
+<td class="py-3.5 px-space-md">
+<span class="font-code-sm text-code-sm text-primary font-bold px-2 py-1 rounded bg-surface-container group-hover:bg-surface-container-highest">INC-0039</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Portal login timeout spike</span>
+<span class="font-code-sm text-code-sm text-outline">corr_key: sso_jwt_validation_hang</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Authentication service</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                HIGH
+              </span>
+</td>
+<td class="py-3.5 px-space-md font-code-sm text-code-sm text-on-surface-variant">
+              2025-05-11 09:12:00
+            </td>
+<td class="py-3.5 px-space-md font-body-sm text-body-sm font-medium text-on-surface">
+              18 mins
+            </td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                RESOLVED
+              </span>
+</td>
+</tr>
+<!-- Row 3: INC-0035 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer" data-id="INC-0035" data-service="Office network gateway" data-severity="MEDIUM">
+<td class="py-3.5 px-space-md">
+<span class="font-code-sm text-code-sm text-primary font-bold px-2 py-1 rounded bg-surface-container group-hover:bg-surface-container-highest">INC-0035</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Department office packet drop</span>
+<span class="font-code-sm text-code-sm text-outline">corr_key: gw_interface_egress_drop</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Office network gateway</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                MEDIUM
+              </span>
+</td>
+<td class="py-3.5 px-space-md font-code-sm text-code-sm text-on-surface-variant">
+              2025-05-08 16:45:10
+            </td>
+<td class="py-3.5 px-space-md font-body-sm text-body-sm font-medium text-on-surface">
+              8 mins
+            </td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                RESOLVED
+              </span>
+</td>
+</tr>
+<!-- Row 4: INC-0031 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer" data-id="INC-0031" data-service="Local department server" data-severity="LOW">
+<td class="py-3.5 px-space-md">
+<span class="font-code-sm text-code-sm text-primary font-bold px-2 py-1 rounded bg-surface-container group-hover:bg-surface-container-highest">INC-0031</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">High memory watermark on worker</span>
+<span class="font-code-sm text-code-sm text-outline">corr_key: cgroup_mem_limit_warn</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Local department server</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                LOW
+              </span>
+</td>
+<td class="py-3.5 px-space-md font-code-sm text-code-sm text-on-surface-variant">
+              2025-05-04 11:20:30
+            </td>
+<td class="py-3.5 px-space-md font-body-sm text-body-sm font-medium text-on-surface">
+              22 mins
+            </td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                RESOLVED
+              </span>
+</td>
+</tr>
+<!-- Row 5: INC-0028 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer" data-id="INC-0028" data-service="Cloud edge gateway" data-severity="MEDIUM">
+<td class="py-3.5 px-space-md">
+<span class="font-code-sm text-code-sm text-primary font-bold px-2 py-1 rounded bg-surface-container group-hover:bg-surface-container-highest">INC-0028</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">SSL Certificate renewal timeout</span>
+<span class="font-code-sm text-code-sm text-outline">corr_key: acme_challenge_delay</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Cloud edge gateway</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                MEDIUM
+              </span>
+</td>
+<td class="py-3.5 px-space-md font-code-sm text-code-sm text-on-surface-variant">
+              2025-04-29 03:00:15
+            </td>
+<td class="py-3.5 px-space-md font-body-sm text-body-sm font-medium text-on-surface">
+              6 mins
+            </td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                RESOLVED
+              </span>
+</td>
+</tr>
+<!-- Row 6: INC-0024 -->
+<tr class="hover:bg-surface-container transition-colors group cursor-pointer" data-id="INC-0024" data-service="Portal application server" data-severity="HIGH">
+<td class="py-3.5 px-space-md">
+<span class="font-code-sm text-code-sm text-primary font-bold px-2 py-1 rounded bg-surface-container group-hover:bg-surface-container-highest">INC-0024</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Application server 502 spike</span>
+<span class="font-code-sm text-code-sm text-outline">corr_key: upstream_wsgi_pool_exhaust</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Portal application server</span>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                HIGH
+              </span>
+</td>
+<td class="py-3.5 px-space-md font-code-sm text-code-sm text-on-surface-variant">
+              2025-04-22 18:05:40
+            </td>
+<td class="py-3.5 px-space-md font-body-sm text-body-sm font-medium text-on-surface">
+              15 mins
+            </td>
+<td class="py-3.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                RESOLVED
+              </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer & Pagination -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing <strong class="text-on-surface font-semibold">1-6</strong> of <strong class="text-on-surface font-semibold">18</strong> incidents</span>
+<span class="text-outline">•</span>
+<span class="font-code-sm text-code-sm text-outline">Query execution: 12ms</span>
+</div>
+<!-- Pagination Buttons -->
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-outline hover:text-on-surface disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm font-bold flex items-center justify-center shadow-sm" type="button">
+          1
+        </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-medium flex items-center justify-center hover:bg-surface-container-high transition-colors" type="button">
+          2
+        </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm font-medium flex items-center justify-center hover:bg-surface-container-high transition-colors" type="button">
+          3
+        </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Regulatory Assurance Banner -->
+<div class="mt-space-lg p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        All historical records stored within sovereign <strong class="text-on-surface font-semibold">ap-south</strong> region. Telemetry verified zero PII retention according to Indian Digital Personal Data Protection (DPDP) Act benchmarks.
+      </p>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end sm:self-center">
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface text-on-surface-variant font-mono">HASH: 4b9f..a12d</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold uppercase">VERIFIED</span>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const searchInput = document.getElementById('incidentSearch');
+    const severitySelect = document.getElementById('severityFilter');
+    const serviceSelect = document.getElementById('serviceFilter');
+    const resetBtn = document.getElementById('resetFilters');
+    const tableRows = document.querySelectorAll('#incidentTable tbody tr');
+
+    function applyFilters() {
+      const searchTerm = (searchInput ? searchInput.value : '').toLowerCase().trim();
+      const selectedSeverity = severitySelect ? severitySelect.value : 'ALL';
+      const selectedService = serviceSelect ? serviceSelect.value : 'ALL';
+
+      tableRows.forEach(row => {
+        const rowText = row.innerText.toLowerCase();
+        const rowSeverity = row.getAttribute('data-severity');
+        const rowService = row.getAttribute('data-service');
+
+        const matchesSearch = !searchTerm || rowText.includes(searchTerm);
+        const matchesSeverity = (selectedSeverity === 'ALL') || (rowSeverity === selectedSeverity);
+        const matchesService = (selectedService === 'ALL') || (rowService === selectedService);
+
+        if (matchesSearch && matchesSeverity && matchesService) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', applyFilters);
+    if (severitySelect) severitySelect.addEventListener('change', applyFilters);
+    if (serviceSelect) serviceSelect.addEventListener('change', applyFilters);
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        if (severitySelect) severitySelect.value = 'ALL';
+        if (serviceSelect) serviceSelect.value = 'ALL';
+        applyFilters();
+      });
+    }
+  })();
+</script></main></div></body></html>

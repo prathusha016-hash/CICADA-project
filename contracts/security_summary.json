@@ -1,0 +1,24 @@
+{
+  "description": "Aggregated security metrics over a 5-minute sliding window.\nNo usernames, IP addresses, or raw credentials leave the department.",
+  "properties": {
+    "failed_logins_5m": {
+      "default": 0,
+      "description": "Count of failed logins in past 5m",
+      "title": "Failed Logins 5M",
+      "type": "integer"
+    },
+    "risk": {
+      "default": "low",
+      "description": "Evaluated risk tier",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Risk",
+      "type": "string"
+    }
+  },
+  "title": "SecuritySummary",
+  "type": "object"
+}

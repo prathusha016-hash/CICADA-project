@@ -1,0 +1,25 @@
+{
+  "description": "Audited statistics of local privacy scrubbing performed on this batch.",
+  "properties": {
+    "fields_dropped": {
+      "default": 0,
+      "description": "Count of unapproved fields purged by allow-list",
+      "title": "Fields Dropped",
+      "type": "integer"
+    },
+    "secrets_redacted": {
+      "default": 0,
+      "description": "Count of credentials masked by redactor",
+      "title": "Secrets Redacted",
+      "type": "integer"
+    },
+    "quarantined": {
+      "default": 0,
+      "description": "Count of sensitive PII records quarantined locally",
+      "title": "Quarantined",
+      "type": "integer"
+    }
+  },
+  "title": "RedactionReport",
+  "type": "object"
+}

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-container-low":"#eff4ff","primary":"#005460","surface-variant":"#d3e4fe","on-background":"#0b1c30","surface-tint":"#006876","outline":"#6f797b","inverse-on-surface":"#eaf1ff","primary-fixed-dim":"#85d2e2","primary-container":"#0f6e7c","surface-container-highest":"#d3e4fe","secondary-fixed-dim":"#b4c5ff","surface":"#f8f9ff","secondary-container":"#316bf3","error":"#ba1a1a","on-primary":"#ffffff","on-primary-fixed":"#001f25","on-tertiary":"#ffffff","on-primary-fixed-variant":"#004e59","on-tertiary-fixed-variant":"#005320","tertiary-fixed":"#7ffc97","primary-fixed":"#a1efff","inverse-primary":"#85d2e2","on-tertiary-fixed":"#002109","surface-container-high":"#dce9ff","on-surface-variant":"#3f484b","surface-container":"#e5eeff","on-secondary":"#ffffff","surface-bright":"#f8f9ff","on-error-container":"#93000a","secondary-fixed":"#dbe1ff","on-secondary-fixed":"#00174b","on-secondary-fixed-variant":"#003ea8","on-surface":"#0b1c30","on-primary-container":"#a0eefe","on-secondary-container":"#fefcff","inverse-surface":"#213145","background":"#f8f9ff","on-tertiary-container":"#7efb96","surface-container-lowest":"#ffffff","on-error":"#ffffff","tertiary":"#005923","outline-variant":"#bec8cb","tertiary-fixed-dim":"#62df7d","tertiary-container":"#007431","error-container":"#ffdad6","surface-dim":"#cbdbf5","secondary":"#0051d5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-md":"1rem","margin":"1rem","space-xl":"2rem","gutter-desktop":"1.5rem","gutter":"1rem","margin-desktop":"2rem","space-sm":"0.5rem","space-lg":"1.5rem"},"fontFamily":{"code-sm":["JetBrains Mono"],"code-md":["JetBrains Mono"],"headline-lg":["Inter"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-xl":["Inter"],"body-sm":["Inter"],"headline-sm":["Inter"],"label-md":["Inter"]},"fontSize":{"code-sm":["0.75rem",{"lineHeight":"1rem","fontWeight":"400"}],"code-md":["0.8125rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"headline-lg":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.02em","fontWeight":"600"}],"label-sm":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.05em","fontWeight":"600"}],"body-lg":["1rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"body-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"headline-xl":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.025em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1rem","fontWeight":"400"}],"headline-sm":["1.125rem",{"lineHeight":"1.5rem","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="p-space-md border-b border-outline-variant/20 flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><img alt="CICADA Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrANj_7xpOH4s3d4RhB6YdvCVs25B01AFNNDf27au_8ut9ScjofAgKkNvu4MkGicLzhufwT-kMXHZ7P0X_Fxx9BrnyXOujBzm8JdPIarB1PSt5vVfnRD-FlA_2ZHsH8vl0rszYwNNjxqCZ3vBKJCv3KvQB8AH9jFzXXvhDIihzWtPQCoac3IT3BgsFNjSmF2VvVmeGC-0XWo1-myYGjTJG9geBmG8u1kMOeaVm1SOAA"/><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">CICADA</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-tight">Privacy-aware AIOps observability</p></div><nav class="flex flex-col gap-space-xs p-space-sm" data-active-classes="bg-primary-container text-on-primary font-medium rounded-lg"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 transition-colors bg-primary-container text-on-primary font-medium rounded-lg" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-md text-label-md">Overview</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="incident-detail" href="#"><span class="material-symbols-outlined text-[20px]">warning</span><span class="font-label-md text-label-md">Incident Detail</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="egress-proof-and-privacy" href="#"><span class="material-symbols-outlined text-[20px]">shield</span><span class="font-label-md text-label-md">Egress Proof &amp; Privacy</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="simulator-and-reliability" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-md text-label-md">Simulator &amp; Reliability</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="incident-history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span class="font-label-md text-label-md">Incident History</span></a></nav></div><div class="p-space-md border-t border-outline-variant/20 bg-surface-container-low flex flex-col gap-space-xs"><div class="flex flex-col"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Tenant</span><span class="font-body-sm text-body-sm font-medium text-on-surface">Education Department</span></div><div class="flex flex-col"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Region</span><span class="font-code-sm text-code-sm text-on-surface flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>ap-south (sovereign boundary)</span></div><div class="flex flex-col pt-space-xs border-t border-outline-variant/20"><span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Signed in as</span><div class="flex items-center justify-between"><span class="font-body-sm text-body-sm text-on-surface truncate">IT Administrator</span><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface">Session</span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/30 z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-2.5 py-1 rounded bg-surface-container border border-outline-variant/40"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">corporate_fare</span><span class="font-label-sm text-label-sm text-on-surface font-medium">Scholarship Portal (Production)</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_drop_down</span></div><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-error-container border border-error/20"><span class="w-2 h-2 rounded-full bg-error animate-pulse"></span><span class="font-label-sm text-label-sm text-on-error-container font-medium">Scenario: DB Slowdown (Active)</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant/30"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">schedule</span><span class="font-code-sm text-code-sm text-on-surface-variant">Updated 14:35:12 UTC</span></div><div class="flex items-center gap-space-sm pl-space-sm border-l border-outline-variant/30"><img alt="CICADA Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrANj_7xpOH4s3d4RhB6YdvCVs25B01AFNNDf27au_8ut9ScjofAgKkNvu4MkGicLzhufwT-kMXHZ7P0X_Fxx9BrnyXOujBzm8JdPIarB1PSt5vVfnRD-FlA_2ZHsH8vl0rszYwNNjxqCZ3vBKJCv3KvQB8AH9jFzXXvhDIihzWtPQCoac3IT3BgsFNjSmF2VvVmeGC-0XWo1-myYGjTJG9geBmG8u1kMOeaVm1SOAA"/><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 min-h-screen bg-surface px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<!-- Content Header Area -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Overview Dashboard</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/40">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Sample data – Synthetic environment
+        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Real-time telemetry, aggregated health status, and active incident correlation for Scholarship Portal
+      </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<div class="px-space-sm py-1.5 rounded bg-surface-container-lowest border border-outline-variant/30 shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+<span class="font-code-sm text-code-sm text-on-surface font-medium">Sovereignty: In-Region Retained</span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-surface-container-lowest border border-outline-variant/40 hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Poll Now</span>
+</button>
+</div>
+</section>
+<!-- Top Row: Three Statistic Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-lg">
+<!-- Stat 1: Portal Health -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-space-lg flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Portal Health</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+          FAIR
+        </span>
+</div>
+<div class="py-space-md flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface font-semibold tracking-tight">8,500 <span class="font-label-md text-label-md font-normal text-on-surface-variant">ms</span></span>
+<span class="font-code-sm text-code-sm text-error flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +3,440%
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Database response far above baseline</p>
+</div>
+<div class="pt-space-xs border-t border-surface-container flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
+<span>Baseline target: 240 ms</span>
+<span class="text-error font-medium">Degraded state</span>
+</div>
+</div>
+<!-- Stat 2: Open Incidents -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-space-lg flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Open Incidents</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-error-container border border-error/20 text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+          HIGH SEVERITY
+        </span>
+</div>
+<div class="py-space-md flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-error font-semibold tracking-tight">1</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Active (INC-0042)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Scholarship submission flows degraded</p>
+</div>
+<div class="pt-space-xs border-t border-surface-container flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Scope: Cloud Database cluster</span>
+<span class="font-code-sm text-code-sm text-on-surface">P0 SLA Breach Risk</span>
+</div>
+</div>
+<!-- Stat 3: Alert Noise Reduction -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-space-lg flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Alert Noise Reduction</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant/40 text-primary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">insights</span>
+          75% Suppressed
+        </span>
+</div>
+<div class="py-space-md flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-primary font-semibold tracking-tight">4 to 1</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Deduplication</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Related alerts merged into one incident</p>
+</div>
+<div class="pt-space-xs border-t border-surface-container flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
+<span>Causal Graph: Topology mapped</span>
+<span class="text-tertiary font-medium">Temporal Engine</span>
+</div>
+</div>
+</section>
+<!-- Collectors Summary Full-Width Strip -->
+<section class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-space-md shadow-sm mb-space-lg flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-2 pr-space-md border-r border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-[20px]">hub</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Distributed Collectors:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-code-sm text-code-sm font-bold text-on-surface">3 Total</span>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F0FDF4] border border-[#BBF7D0] text-[#16A34A] font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#16A34A]"></span>
+          2 Online
+        </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+          1 Buffering
+        </span>
+</div>
+</div>
+<div class="flex items-center gap-space-md flex-wrap lg:justify-end">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Local Privacy Filter:</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold uppercase tracking-wider">Active</span>
+</div>
+<div class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant/30 text-on-surface font-code-sm text-code-sm">
+        100% Telemetry Scanned at Source
+      </div>
+</div>
+</section>
+<!-- Middle Layout Grid: Active Incident & Service Health -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-lg">
+<!-- Active Incident Card (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-lg border border-outline-variant/30 shadow-sm flex flex-col justify-between">
+<div class="p-space-lg border-b border-surface-container">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm font-bold text-primary bg-primary-fixed/30 px-2 py-0.5 rounded">INC-0042</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Correlation Engine</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-error-container border border-error/20 text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+            HIGH
+          </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Database slowdown</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">4 alert signals automatically correlated into 1 active root hypothesis</p>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md grow">
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-low p-space-sm rounded border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Triggered</span>
+<span class="font-code-sm text-code-sm font-medium text-on-surface">14:31:40 UTC</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">4 minutes ago</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Aggregated</span>
+<span class="font-code-sm text-code-sm font-medium text-on-surface">4 Alerts → 1 Incident</span>
+<span class="font-body-sm text-body-sm text-tertiary block mt-0.5">Zero dedupe leakage</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-start gap-2 bg-surface-container-lowest p-space-sm rounded border border-outline-variant/30">
+<span class="material-symbols-outlined text-[18px] text-amber-700 mt-0.5">warning</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Probable Cause (Unconfirmed):</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Scholarship database connection pool starvation / lock contention</span>
+</div>
+</div>
+<div class="flex items-start gap-2 bg-surface-container-lowest p-space-sm rounded border border-outline-variant/30">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5">timeline</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Earliest Incident Signal:</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Database query latency spike (6,500 ms @ 14:31:40 UTC)</span>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded bg-amber-50/70 border border-amber-200/80 flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-amber-800 shrink-0 mt-0.5">notification_important</span>
+<p class="font-body-sm text-body-sm text-amber-900 leading-snug">
+<strong>Context Alert:</strong> Incident priority automatically elevated to High by policy rule: public scholarship filing submission deadline expires in <strong>2 days</strong>.
+          </p>
+</div>
+</div>
+<div class="p-space-lg pt-0 flex items-center justify-between gap-space-sm border-t border-surface-container pt-space-md">
+<span class="font-code-sm text-code-sm text-on-surface-variant">Telemetry Scope: [FEDRAMP-HIGH]</span>
+<a class="px-space-md py-2 rounded bg-primary-container text-on-primary hover:bg-[#0b525d] font-label-md text-label-md font-medium transition-colors flex items-center gap-1.5 shadow-sm" data-path="incident-detail" href="#">
+<span>Open explanation</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Service Health Table (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-lg border border-outline-variant/30 shadow-sm flex flex-col justify-between">
+<div class="p-space-lg pb-space-sm border-b border-surface-container flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Service Health &amp; Telemetry Signals</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Live status feed across on-premise departmental and sovereign cloud boundaries</p>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">5 monitored units</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/20">
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Service</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Environment</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">State</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Key Signal</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/15 font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md font-medium text-on-surface">Department office network</td>
+<td class="py-3 px-space-md">
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Enterprise</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+                  GOOD
+                </span>
+</td>
+<td class="py-3 px-space-md font-code-sm text-code-sm text-on-surface">Latency 38 ms, packet loss 0.2%</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md font-medium text-on-surface">Local department server</td>
+<td class="py-3 px-space-md">
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Enterprise</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] text-[#16A34A] font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#16A34A]"></span>
+                  EXCELLENT
+                </span>
+</td>
+<td class="py-3 px-space-md font-code-sm text-code-sm text-on-surface">CPU 41%, memory 52%</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-amber-50/20">
+<td class="py-3 px-space-md font-medium text-on-surface">Portal application server</td>
+<td class="py-3 px-space-md">
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-primary-fixed/20 text-primary">Cloud</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                  FAIR
+                </span>
+</td>
+<td class="py-3 px-space-md font-code-sm text-code-sm text-amber-900 font-medium">Response 8,500 ms</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-red-50/30">
+<td class="py-3 px-space-md font-medium text-on-surface">Scholarship database</td>
+<td class="py-3 px-space-md">
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-primary-fixed/20 text-primary">Cloud</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#DC2626]"></span>
+                  POOR
+                </span>
+</td>
+<td class="py-3 px-space-md font-code-sm text-code-sm text-error font-medium">Response 6,500 ms (baseline 50 ms)</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-amber-50/20">
+<td class="py-3 px-space-md font-medium text-on-surface">Authentication service</td>
+<td class="py-3 px-space-md">
+<span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-primary-fixed/20 text-primary">Cloud</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                  FAIR
+                </span>
+</td>
+<td class="py-3 px-space-md font-code-sm text-code-sm text-on-surface">Login timeouts rising (session degradation)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-space-sm bg-surface-container-low/50 border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm px-space-md">
+<span>Evaluated by Local In-VPC Collector Policy v1</span>
+<span class="font-code-sm text-code-sm">Audit Checksum: 0x9f28a..c4</span>
+</div>
+</div>
+</section>
+<!-- Response Time Telemetry Chart Section -->
+<section class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-space-lg shadow-sm mb-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-md border-b border-surface-container">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Portal and Database Response Time</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Last 15 minutes, sample data • Metric correlation and lead-time analysis</p>
+</div>
+<!-- Legend -->
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-2">
+<span class="w-4 h-0.5 bg-[#0F6E7C]"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Portal response (ms)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-4 h-0.5 border-t-2 border-dashed border-[#DC2626]"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Database response (ms)</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-code-sm text-code-sm">
+<span>Earliest Signal: T-10m</span>
+</div>
+</div>
+</div>
+<!-- Chart Canvas (Precision SVG) -->
+<div class="w-full pt-space-md overflow-x-auto">
+<div class="min-w-[640px]">
+<svg aria-label="Response Time Telemetry Chart" class="w-full h-auto text-on-surface-variant" viewbox="0 0 900 280">
+<!-- Grid Lines (Horizontal) -->
+<line stroke="#E2E8F0" stroke-width="1" x1="60" x2="860" y1="20" y2="20"></line>
+<line stroke="#E2E8F0" stroke-width="1" x1="60" x2="860" y1="75" y2="75"></line>
+<line stroke="#E2E8F0" stroke-width="1" x1="60" x2="860" y1="130" y2="130"></line>
+<line stroke="#E2E8F0" stroke-width="1" x1="60" x2="860" y1="185" y2="185"></line>
+<line stroke="#CBD5E1" stroke-width="1.5" x1="60" x2="860" y1="240" y2="240"></line>
+<!-- Y-Axis Labels -->
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="end" x="50" y="24">10,000</text>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="end" x="50" y="79">7,500</text>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="end" x="50" y="134">5,000</text>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="end" x="50" y="189">2,500</text>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="end" x="50" y="244">0 ms</text>
+<!-- Incident Onset Marker at T=10 min (x ~ 586) -->
+<rect fill="#FEF2F2" height="220" opacity="0.6" width="80" x="580" y="20"></rect>
+<line stroke="#DC2626" stroke-dasharray="3 3" stroke-width="1.5" x1="586" x2="586" y1="20" y2="240"></line>
+<rect fill="#DC2626" height="20" rx="3" width="130" x="590" y="26"></rect>
+<text class="font-code-sm text-[10px] fill-white font-medium" x="595" y="40">14:31:40 UTC (Onset)</text>
+<!-- X-Axis Grid Markers and Labels -->
+<line stroke="#94A3B8" x1="60" x2="60" y1="240" y2="246"></line>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="middle" x="60" y="260">0m</text>
+<line stroke="#94A3B8" x1="166" x2="166" y1="240" y2="246"></line>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="middle" x="166" y="260">2m</text>
+<line stroke="#94A3B8" x1="272" x2="272" y1="240" y2="246"></line>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="middle" x="272" y="260">4m</text>
+<line stroke="#94A3B8" x1="378" x2="378" y1="240" y2="246"></line>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="middle" x="378" y="260">6m</text>
+<line stroke="#94A3B8" x1="484" x2="484" y1="240" y2="246"></line>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="middle" x="484" y="260">8m</text>
+<line stroke="#DC2626" stroke-width="2" x1="586" x2="586" y1="240" y2="246"></line>
+<text class="font-code-sm text-[11px] fill-error font-bold" text-anchor="middle" x="586" y="260">10m</text>
+<line stroke="#94A3B8" x1="696" x2="696" y1="240" y2="246"></line>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="middle" x="696" y="260">12m</text>
+<line stroke="#94A3B8" x1="802" x2="802" y1="240" y2="246"></line>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="middle" x="802" y="260">14m</text>
+<line stroke="#94A3B8" x1="860" x2="860" y1="240" y2="246"></line>
+<text class="font-code-sm text-[11px] fill-slate-500" text-anchor="middle" x="860" y="260">15m</text>
+<!-- Database Curve: Dashed Amber/Red line (rises at minute 10 to 6,500ms) -->
+<!-- Scaled: y = 240 - (val / 10000 * 220) -->
+<!-- 50ms: y=238.9 | 6500ms: y=97 -->
+<polyline fill="none" points="
+              60,239 120,238 180,239 240,238 300,239 360,238 420,239 480,238 540,238
+              586,236 610,140 640,102 696,98 750,96 802,97 860,97
+            " stroke="#DC2626" stroke-dasharray="5 4" stroke-width="2.5"></polyline>
+<!-- Portal Curve: Solid Teal line (rises at minute 11 to 8,500ms) -->
+<!-- 240ms: y=234.7 | 8500ms: y=53 -->
+<polyline fill="none" points="
+              60,234 120,235 180,234 240,235 300,234 360,234 420,235 480,234 540,235
+              586,234 620,210 650,85 696,55 750,53 802,53 860,53
+            " stroke="#0F6E7C" stroke-width="3"></polyline>
+<!-- Data Points on Peaks -->
+<circle cx="860" cy="53" fill="#0F6E7C" r="4"></circle>
+<circle cx="860" cy="97" fill="#DC2626" r="4"></circle>
+<!-- Value Annotations at Right Edge -->
+<text class="font-code-sm text-[11px] fill-[#0F6E7C] font-semibold" text-anchor="end" x="840" y="45">Portal: 8,500 ms</text>
+<text class="font-code-sm text-[11px] fill-[#DC2626] font-semibold" text-anchor="end" x="840" y="115">Database: 6,500 ms</text>
+</svg>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs border-t border-surface-container flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span>Lead-lag correlation: Database latency spike preceded Portal degradation by 84 seconds.</span>
+</div>
+<span class="font-code-sm text-code-sm">Sample interval: 5 sec</span>
+</div>
+</section>
+<!-- Collector Fleet Section -->
+<section class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-space-lg shadow-sm mb-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-md border-b border-surface-container">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px]">developer_board</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Distributed Local Collectors (In-VPC / On-Premise)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sovereign nodes operating privacy sanitization and local spillover telemetry buffers</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-primary font-medium border border-outline-variant/30">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+        All collectors execute local privacy filter prior to egress.
+      </span>
+</div>
+<!-- 3 Collector Rows / Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-md">
+<!-- Collector 1 -->
+<div class="p-space-md rounded-lg border border-outline-variant/30 bg-surface-container-low/40 flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-bold text-on-surface">collector-edu-office-01</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+              GOOD
+            </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Location: State Data Center rack A4</span>
+</div>
+<div class="flex flex-col gap-1 font-code-sm text-code-sm text-on-surface-variant pt-2 border-t border-outline-variant/20">
+<div class="flex justify-between">
+<span>Last Heartbeat:</span>
+<span class="text-on-surface">4s ago</span>
+</div>
+<div class="flex justify-between">
+<span>Agent Version:</span>
+<span class="text-on-surface">v0.3.1</span>
+</div>
+<div class="flex justify-between">
+<span>Active Policy:</span>
+<span class="text-on-surface">v1 (Default FedRAMP)</span>
+</div>
+<div class="flex justify-between font-semibold text-primary pt-1">
+<span>Mode:</span>
+<span>Direct Egress</span>
+</div>
+</div>
+</div>
+<!-- Collector 2 -->
+<div class="p-space-md rounded-lg border border-outline-variant/30 bg-surface-container-low/40 flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-bold text-on-surface">collector-edu-cloud-01</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] text-[#16A34A] font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#16A34A]"></span>
+              EXCELLENT
+            </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Location: Sovereign Cloud VPC ap-south</span>
+</div>
+<div class="flex flex-col gap-1 font-code-sm text-code-sm text-on-surface-variant pt-2 border-t border-outline-variant/20">
+<div class="flex justify-between">
+<span>Last Heartbeat:</span>
+<span class="text-on-surface">2s ago</span>
+</div>
+<div class="flex justify-between">
+<span>Agent Version:</span>
+<span class="text-on-surface">v0.3.1</span>
+</div>
+<div class="flex justify-between">
+<span>Active Policy:</span>
+<span class="text-on-surface">v1 (Default FedRAMP)</span>
+</div>
+<div class="flex justify-between font-semibold text-primary pt-1">
+<span>Mode:</span>
+<span>Direct Egress</span>
+</div>
+</div>
+</div>
+<!-- Collector 3 -->
+<div class="p-space-md rounded-lg border border-amber-300 bg-amber-50/30 flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-bold text-on-surface">collector-edu-office-02</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+              FAIR
+            </span>
+</div>
+<span class="font-body-sm text-body-sm text-amber-900">Branch Office Gateway Subnet B</span>
+</div>
+<div class="flex flex-col gap-1 font-code-sm text-code-sm text-on-surface-variant pt-2 border-t border-amber-200/60">
+<div class="flex justify-between text-amber-900 font-medium">
+<span>Buffering Status:</span>
+<span>12 payloads queued</span>
+</div>
+<div class="flex justify-between text-error font-medium">
+<span>Link to SaaS:</span>
+<span>Lost 38s ago</span>
+</div>
+<div class="flex justify-between">
+<span>Agent / Policy:</span>
+<span class="text-on-surface">v0.3.1 / Policy v1</span>
+</div>
+<div class="flex justify-between font-semibold text-amber-800 pt-1">
+<span>Mode:</span>
+<span>Local Spillover Buffer</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How Health States Work Reference Card -->
+<section class="bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container mb-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">help_outline</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">How Health States Work</h3>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">State Logic Matrix v2.4</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Excellent -->
+<div class="p-space-md rounded border border-[#BBF7D0] bg-[#F0FDF4]/50 flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm font-bold text-[#16A34A] uppercase flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>
+          EXCELLENT
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Reporting, within baseline. All telemetry signals fall strictly within 1 standard deviation of historical norms.
+        </p>
+</div>
+<!-- Good -->
+<div class="p-space-md rounded border border-[#BFDBFE] bg-[#EFF6FF]/50 flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm font-bold text-[#2563EB] uppercase flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+          GOOD
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Minor telemetry deviation, but zero service impact. Transient latency or non-critical resource anomalies.
+        </p>
+</div>
+<!-- Fair -->
+<div class="p-space-md rounded border border-amber-200 bg-amber-50/50 flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm font-bold text-amber-800 uppercase flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-amber-600"></span>
+          FAIR
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Elevated latency, heavy resource utilization, or intermittent packet loss. Degraded public user experience.
+        </p>
+</div>
+<!-- Poor -->
+<div class="p-space-md rounded border border-[#FECACA] bg-[#FEF2F2]/50 flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm font-bold text-[#DC2626] uppercase flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#DC2626]"></span>
+          POOR
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Collector offline, severe degradation, or critical availability event. Immediate SRE remediation required.
+        </p>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-surface-container flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">info</span>
+<span>Thresholds are configurable. No data for 60 seconds downgrades the state instead of showing the last good value.</span>
+</div>
+</section>
+</div></main></div></body></html>

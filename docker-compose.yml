@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: cicada-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - SUPABASE_JWT_SECRET=${SUPABASE_JWT_SECRET}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      - ENGINE_CONFIG=app/engine/config.py
+    restart: unless-stopped
+
+  collector:
+    build:
+      context: .
+      dockerfile: collector/Dockerfile
+    container_name: cicada-collector
+    ports:
+      - "9100:9100"
+    environment:
+      - SAAS_URL=http://backend:8000
+      - COLLECTOR_ID=collector-edu-office-01
+      - COLLECTOR_API_KEY=cicada_collector_live_key_01
+      - SOURCE_ID_HMAC_KEY=cicada_hmac_secret_key_change_in_production
+      - DASHBOARD_ORIGINS=http://localhost:5173,http://localhost:3000
+    depends_on:
+      - backend
+    restart: unless-stopped

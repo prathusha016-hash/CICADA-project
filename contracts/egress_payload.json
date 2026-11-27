@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "EgressEvent": {
+      "description": "Sanitized event included within an EgressPayload.\nContains pseudonymous source_id instead of internal hostname.",
+      "properties": {
+        "event_id": {
+          "description": "Unique event UUID",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "Pseudonymous host identifier (e.g. src_a91f4b2c)",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "service": {
+          "description": "Service name from allow-list",
+          "title": "Service",
+          "type": "string"
+        },
+        "metric": {
+          "description": "Metric name from allow-list",
+          "title": "Metric",
+          "type": "string"
+        },
+        "value": {
+          "description": "Numeric metric value",
+          "title": "Value",
+          "type": "number"
+        },
+        "event_time_utc": {
+          "description": "ISO 8601 UTC timestamp",
+          "title": "Event Time Utc",
+          "type": "string"
+        },
+        "source_tz": {
+          "default": "Asia/Kolkata",
+          "description": "Source timezone identifier",
+          "title": "Source Tz",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "source_id",
+        "service",
+        "metric",
+        "value",
+        "event_time_utc"
+      ],
+      "title": "EgressEvent",
+      "type": "object"
+    },
+    "RedactionReport": {
+      "description": "Audited statistics of local privacy scrubbing performed on this batch.",
+      "properties": {
+        "fields_dropped": {
+          "default": 0,
+          "description": "Count of unapproved fields purged by allow-list",
+          "title": "Fields Dropped",
+          "type": "integer"
+        },
+        "secrets_redacted": {
+          "default": 0,
+          "description": "Count of credentials masked by redactor",
+          "title": "Secrets Redacted",
+          "type": "integer"
+        },
+        "quarantined": {
+          "default": 0,
+          "description": "Count of sensitive PII records quarantined locally",
+          "title": "Quarantined",
+          "type": "integer"
+        }
+      },
+      "title": "RedactionReport",
+      "type": "object"
+    },
+    "SecuritySummary": {
+      "description": "Aggregated security metrics over a 5-minute sliding window.\nNo usernames, IP addresses, or raw credentials leave the department.",
+      "properties": {
+        "failed_logins_5m": {
+          "default": 0,
+          "description": "Count of failed logins in past 5m",
+          "title": "Failed Logins 5M",
+          "type": "integer"
+        },
+        "risk": {
+          "default": "low",
+          "description": "Evaluated risk tier",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Risk",
+          "type": "string"
+        }
+      },
+      "title": "SecuritySummary",
+      "type": "object"
+    }
+  },
+  "description": "Tier 1 -> Tier 2 egress contract.\nThe ONLY data structure permitted to cross the departmental trust boundary.",
+  "properties": {
+    "payload_id": {
+      "description": "Deterministic immutable payload ID (collector_id + sequence)",
+      "title": "Payload Id",
+      "type": "string"
+    },
+    "collector_id": {
+      "description": "ID of sovereign collector node",
+      "title": "Collector Id",
+      "type": "string"
+    },
+    "collector_version": {
+      "default": "0.3.1",
+      "description": "Agent release version",
+      "title": "Collector Version",
+      "type": "string"
+    },
+    "policy_version": {
+      "default": "v1",
+      "description": "Active privacy policy version",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "sent_at_utc": {
+      "description": "ISO 8601 UTC timestamp when payload left collector",
+      "title": "Sent At Utc",
+      "type": "string"
+    },
+    "attempt": {
+      "default": 1,
+      "description": "Delivery attempt counter",
+      "title": "Attempt",
+      "type": "integer"
+    },
+    "events": {
+      "description": "Sanitized telemetry events",
+      "items": {
+        "$ref": "#/$defs/EgressEvent"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "security_summary": {
+      "$ref": "#/$defs/SecuritySummary",
+      "description": "Aggregated security summary"
+    },
+    "redaction_report": {
+      "$ref": "#/$defs/RedactionReport",
+      "description": "Privacy scrub audit statistics"
+    },
+    "payload_sha256": {
+      "description": "SHA-256 digest of payload content before transmission",
+      "title": "Payload Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "payload_id",
+    "collector_id",
+    "sent_at_utc",
+    "payload_sha256"
+  ],
+  "title": "EgressPayload",
+  "type": "object"
+}

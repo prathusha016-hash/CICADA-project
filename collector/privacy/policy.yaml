@@ -1,0 +1,48 @@
+# CICADA Privacy Policy v1
+# Sovereign Enclave Strict Default-Deny Allow-List Protocol
+
+version: v1
+policy_name: Sovereign Correlation Strict Default-Deny Protocol
+
+# Allowed metric names permitted to cross into Tier 2 Egress
+allowed_metrics:
+  - db.response_ms
+  - http.response_ms
+  - system.cpu_pct
+  - system.memory_pct
+  - network.latency_ms
+  - network.packet_loss_pct
+  - auth.failed_logins
+
+# Allowed services
+allowed_services:
+  - scholarship_db
+  - portal_app
+  - local_server
+  - office_network
+  - auth_service
+
+# Allowed metadata fields in EgressEvent
+allowed_fields:
+  - event_id
+  - source_id
+  - service
+  - metric
+  - value
+  - event_time_utc
+  - source_tz
+
+# Explicitly blocked fields (purged at the source)
+blocked_by_default:
+  - raw_message
+  - username
+  - ip_address
+  - network_hosts
+  - file_path
+  - query_text
+  - payload_body
+  - citizen_id
+  - aadhaar_number
+  - bank_account
+  - ifsc_code
+  - password
