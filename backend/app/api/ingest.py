@@ -29,7 +29,7 @@ def ingest_payload(
     tenant_id = auth_data["tenant_id"]
     collector_id = auth_data["collector_id"]
 
-    # 1. Check for simulated SaaS outage
+    # 1. Check active simulator scenario and SaaS outage
     stage_start = time.perf_counter()
 
     sc_state = db.query(ScenarioState).filter_by(
@@ -41,6 +41,12 @@ def ingest_payload(
             status_code=503,
             detail="SaaS Ingestion Service Outage (Simulated Fallback Active)"
         )
+
+    active_scenario = (
+        sc_state.scenario.lower()
+        if sc_state and sc_state.active and sc_state.scenario
+        else "normal"
+    )
 
     print(
         "[INGEST TIMING] Scenario check:",
@@ -106,12 +112,28 @@ def ingest_payload(
             ).all()
         }
 
-    # Insert only new metrics
+    # 5. Insert only new metrics and apply simulator effects
     for ev in payload.events:
         if ev.event_id not in existing_event_ids:
             ev_time_dt = datetime.fromisoformat(
                 ev.event_time_utc.replace("Z", "+00:00")
             )
+
+            metric_value = ev.value
+
+            # Simulate CPU overload
+            if (
+                "cpu" in active_scenario
+                and ev.metric == "system.cpu_pct"
+            ):
+                metric_value = max(float(ev.value), 95.0)
+
+            # Simulate database overload
+            elif (
+                ("database" in active_scenario or "db" in active_scenario)
+                and ev.metric == "db.response_ms"
+            ):
+                metric_value = max(float(ev.value), 5000.0)
 
             metric_record = Metric(
                 tenant_id=tenant_id,
@@ -120,7 +142,7 @@ def ingest_payload(
                 source_id=ev.source_id,
                 service=ev.service,
                 metric=ev.metric,
-                value=ev.value,
+                value=metric_value,
                 event_time_utc=ev_time_dt,
                 source_tz=ev.source_tz
             )
@@ -135,7 +157,7 @@ def ingest_payload(
         round(time.perf_counter() - stage_start, 3), "seconds"
     )
 
-    # 5. Run detection
+    # 6. Run detection
     stage_start = time.perf_counter()
 
     det_engine = DetectionEngine(
@@ -151,7 +173,7 @@ def ingest_payload(
         round(time.perf_counter() - stage_start, 3), "seconds"
     )
 
-    # 6. Run correlation
+    # 7. Run correlation
     stage_start = time.perf_counter()
 
     corr_engine = CorrelationEngine(
