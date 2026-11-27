@@ -66,3 +66,5 @@ frontend/dist-ssr/
 *~
 .DS_Store
 Thumbs.db
+!frontend/src/lib/
+!frontend/src/lib/supabase.ts
